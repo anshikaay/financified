@@ -1,0 +1,79 @@
+[
+    {
+        "username": "jen",
+        "password": "scrypt:32768:8:1$zlwCv2bQq0PlGfgv$9e9fe2d16f7b0736cdd440078a1c35b5e1264cd13b571ef2c0efc2bcabf6ee75566a1f816426d2e0bde18e3d3d3ab7dd23fc538512da7eb24e64b2f0800ac690",
+        "expenses": [
+            {
+                "amount": 862,
+                "category": "Rent and necessities",
+                "date": "2025-08-05",
+                "note": "",
+                "id": 1
+            },
+            {
+                "amount": 2184,
+                "category": "Rent and necessities",
+                "date": "2025-08-05",
+                "note": "",
+                "id": 2
+            },
+            {
+                "amount": 596,
+                "category": "Food",
+                "date": "2025-08-05",
+                "note": "",
+                "id": 3
+            },
+            {
+                "amount": 441,
+                "category": "Food",
+                "date": "2025-08-05",
+                "note": "",
+                "id": 4
+            },
+            {
+                "amount": 158,
+                "category": "Transport",
+                "date": "2025-08-07",
+                "note": "",
+                "id": 5
+            },
+            {
+                "amount": 123,
+                "category": "Food",
+                "date": "2025-09-08",
+                "note": "",
+                "id": 6
+            }
+        ],
+        "savings": [
+            {
+                "id": 1,
+                "name": "shoes",
+                "target_amount": 10000,
+                "current_amount": 0,
+                "deadline": null,
+                "recurring": null,
+                "deposits": []
+            }
+        ]
+    },
+    {
+        "username": "anshika",
+        "password": "scrypt:32768:8:1$eLUTSPRM6WmGIl5N$f5c814016d01fde943975b8d3133a8c26bdd583053c50c9f531153a090a4af1621a84fb1bb7471b4378d07959ec5d5f7a41157f3f8ad359ad6a04b35989bd7b7",
+        "expenses": []
+    },
+    {
+        "username": "maggie",
+        "password": "scrypt:32768:8:1$vVo9ake5WtypxzWU$5372c161d3c694637e441d26ba05ec4c8347d1954e63c3b000b861a7cc5f39687f50b3b790bffc9bb5cdcd9bddd27c2bc9472b0b2a7f82e106d2624f53d04a5b",
+        "expenses": [
+            {
+                "amount": 123,
+                "category": "Food",
+                "date": "2025-08-16",
+                "note": "",
+                "id": 1
+            }
+        ]
+    }
+]

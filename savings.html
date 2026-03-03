@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Savings</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <link rel="stylesheet" href="savings.css">
+    </head>
+    <body>
+     <main>
+        <div class="savings-container">
+        <p id="welcome-user"></p>
+         <h1>Savings Goals</h1>
+         <section>
+<form id="goal-form" onsubmit="addGoal(event)">
+      <input type="text" id="goal-name" placeholder="Goal Name" required />
+      <input type="number" id="goal-target" placeholder="Target Amount" required />
+      <button type="submit">Add Goal</button>
+      <button onclick="logout()">Logout</button>
+      <button onclick="window.location.href='dashboard.html'">Back to dash?</button>
+
+
+
+         </section>
+         <section>
+            <h2>Your Goals</h2>
+         <div id="goals-list"></div>
+         </section>
+        </div>
+        </form>
+     </main>
+    
+    <script>
+ // Redirect if not logged in
+window.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const res = await fetch("http://localhost:5000/check-login", {
+      credentials: "include"
+    });
+    const data = await res.json();
+    if (!data.logged_in) {
+      window.location.href = "finlog.html";
+    } else {
+      document.getElementById("welcome-user").textContent = `Welcome, ${data.username}`;
+      fetchGoals();
+    }
+  } catch (err) {
+    console.error("Login check failed");
+    window.location.href = "finlog.html";
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  fetchGoals();
+
+  const goalForm = document.getElementById('goal-form');
+  goalForm.addEventListener('submit', addGoal);
+});
+
+async function fetchGoals() {
+  const container = document.getElementById('goals-list');
+  container.innerHTML = 'Loading..';
+
+  try {
+    const res = await fetch('http://localhost:5000/savings', {
+      credentials: 'include'
+    });
+    const goals = await res.json();
+
+    if (!Array.isArray(goals) || goals.length === 0) {
+      container.innerHTML = `<p>No goals added yet.</p>`;
+      return;
+    }
+
+    container.innerHTML = '';
+    goals.forEach(goal => {
+      const div = document.createElement('div');
+      const progress = ((goal.current_amount / goal.target_amount) * 100).toFixed(1);
+
+      div.innerHTML = `
+        <h3>${goal.name}</h3>
+        <p>Target: ₹${goal.target_amount}</p>
+        <p>Saved: ₹${goal.current_amount}</p>
+        <p>Progress: ${progress}%</p>
+        <input type="number" id="deposit-${goal.id}" placeholder="Amount to deposit">
+        <button onclick="addDeposit(${goal.id})">Deposit</button>
+        <hr>
+      `;
+      container.appendChild(div);
+    });
+  } catch (err) {
+    container.innerHTML = `<p style="color:red;">Failed to load goals</p>`;
+    console.error(err);
+  }
+}
+async function addGoal(e) {
+  e.preventDefault();
+  const name = document.getElementById('goal-name').value;
+  const target = parseFloat(document.getElementById('goal-target').value);
+
+  try {
+    const res = await fetch('http://localhost:5000/savings', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, target_amount: target })
+    });
+    const data=await res.json()
+    if (res.ok) {
+      document.getElementById('goal-form').reset();
+      fetchGoals();
+    } else {
+      alert('Failed to add goal.');
+    }
+  } catch (err) {
+    console.error('Error adding goal', err);
+  }
+}
+
+async function addDeposit(goalId) {
+  const input = document.getElementById(`deposit-${goalId}`);
+  const amount = parseFloat(input.value);
+  if (!amount) return;
+
+  try {
+    const res = await fetch(`http://localhost:5000/savings/${goalId}/deposit`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount })
+    });
+
+    if (res.ok) {
+      fetchGoals();
+    } else {
+      alert('Deposit failed');
+    }
+  } catch (err) {
+    console.error('Error making deposit', err);
+  }
+}
+
+
+async function logout() {
+  await fetch("http://localhost:5000/logout", {
+    method: 'POST',
+    credentials: 'include'
+  });
+  localStorage.clear();  // optional
+  window.location.href = "finlog.html";
+}
+
+
+  </script>
+</body>
+</html>

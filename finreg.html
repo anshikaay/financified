@@ -1,0 +1,89 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<title>Register</title>
+<meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <link rel="stylesheet" href="finreg.css">
+</head>
+<body>
+    <div class="signup-container">
+        <h1>Sign up </h1>
+        <form id="signup-form" onsubmit="signup(event)">
+            <input type="text" id="username" placeholder="Full Name" required/>
+            <input type="email" id="email" placeholder="Email" required/>
+            <input type="password" id="password" placeholder="Password" required/>
+            <input type="password" id="confirm-password" placeholder="Confirm-password" required/>
+            <button type="submit">Create Account</button>
+        </form>
+    <p class="switch">Already have an account?<a href="finlog.html" id="log"> Login</a></p>
+    </div>
+    <div id="signup-message"></div>
+</body>
+</html>
+<script>
+// check strength ko mai global scope me le aya taki vo sahi se call ho jaye.
+function checkStrength() {
+  const pwd = document.getElementById("password").value;
+  const strengthText = document.getElementById("strength-text");
+
+//yaha passcode ka logic bhi dal sakti hai tu. free suggestion:)
+}
+
+async function signup(e) {
+  e.preventDefault();
+  const username = document.getElementById("username").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm-password").value;
+  const msgDiv = document.getElementById("signup-message");
+
+  if (password !== confirm) {
+    msgDiv.innerHTML = `<p style="color:red;">Passwords do not match.</p>`;
+    return;
+  }
+
+  try {
+    console.log("Sending signup request...");
+    const response = await fetch("http://localhost:5000/signup", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password }),
+    });
+
+    console.log("Signup response status:", response.status);
+
+    const data = await response.json();
+    console.log("Server response JSON:", data);
+
+    if (response.ok) {
+      
+      // Now simulate login immediately
+      
+      const loginRes = await fetch("http://localhost:5000/login", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      console.log("setting up");
+      if (loginRes.ok) {
+        console.log("Auto login successful after signup");
+        // Directly redirect hojega dashboard.html pe successful signup and auto-login k bad. 
+        window.location.href = "dashboard.html";
+      } else {
+        msgDiv.innerHTML = `<p style="color:red;">Signup success but login failed.</p>`;
+      }
+
+    } else {
+      msgDiv.innerHTML = `<p style="color:red;">${data.error}</p>`;
+    }
+  } catch (err) {
+    console.error("Signup failed:", err);
+    msgDiv.innerHTML = `<p style="color:red;">Could not connect to server.</p>`;
+  }
+}
+</script>

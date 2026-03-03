@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Login</title>
+  <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <link rel="stylesheet" href="finlog.css">
+</head>
+<body>
+  <div class="login-container">
+  <h1>Login</h1>
+  <form onsubmit="login(event)">
+    <input type="text" id="username" placeholder="Username" required><br>
+    <input type="password" id="password" placeholder="Password" required><br>
+    <button type="submit">Login</button>
+  </form>
+  <p class="switch">No account?<a href="finreg.html" id="log"> Register</a></p>
+  </div>
+  <div id="login-message"></div>
+
+  <script>
+    function checkStrength() {
+  const pwd = document.getElementById("password").value;
+  const strengthText = document.getElementById("strength-text");
+
+  if (pwd.length < 6) {
+    strengthText.innerText = "Weak password";
+    strengthText.style.color = "red";
+  } else if (pwd.match(/[A-Z]/) && pwd.match(/[0-9]/) && pwd.length >= 8) {
+    strengthText.innerText = "Strong password";
+    strengthText.style.color = "limegreen";
+  } else {
+    strengthText.innerText = "Medium strength";
+    strengthText.style.color = "orange";
+  }
+}
+    async function login(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      const response = await fetch('http://localhost:5000/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials:'include',
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await response.json();
+      const msgDiv = document.getElementById('login-message');
+
+      if (response.ok) {
+        msgDiv.innerHTML = `<p style="color:green;">${data.message}</p>`;
+        // Save username to localStorage for later
+        localStorage.setItem('user', username);
+        // Redirect to dashboard
+        window.location.href = "dashboard.html";
+      } else {
+        msgDiv.innerHTML = `<p style="color:red;">${data.error}</p>`;
+      }
+    }
+    async function checkLoginStatus() {
+      const res=await fetch('http://localhost:5000/check-login',
+        {
+          credentials:'include'
+        }
+      );
+      const data=await res.json();
+
+      if(data.logged_in){
+        console.log("Welcome,",data.username);
+      }else{
+        window.location.href="finlog.html";
+      }
+      
+    }
+  </script>
+</body>
+</html>

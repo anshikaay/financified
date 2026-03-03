@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Dashboard</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <link rel="stylesheet" href="dashboard.css">
+    </head>
+    <body>
+     <main>
+
+        <h2 id="welcome-user"></h2>
+        <section class="expense-form-section">
+            <h2>Add Expense</h2>
+            <h3 id="total-spent">Total Spent: 0</h3>
+            <form id="expense-form">
+                <input type="number" id="amount" placeholder="Amount Rs." required/>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option>Food</option>
+                    <option>Transport</option>
+                    <option>Entertainment</option>
+                    <option>Rent and necessities</option>
+                    <option>Other</option>
+                </select>
+                <input type="date" id="date" required/>
+                <input type="text" id="note" placeholder="Note(optional)"/>
+                <button type="submit" >Add Expense</button>
+                <button onclick="window.location.href='savings.html'">Want to save ?</button>
+                <button onclick="logout()">Logout</button>
+            </form>
+            <div id="transactions"></div>
+            <div id="total-spent"></div>
+            <h2>Expense Breakdown</h2>
+            <canvas id="expenseChart" width="400" height="200"></canvas>
+        </section>
+          
+
+        <section class="expense-list-section">
+            <h2>Recent Transactions</h2>
+            <ul id="expense-list">
+
+            </ul>
+        </section>
+        <script src="dashboard.js"></script>
+      
+     </main>
+
+    </body>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</html>
